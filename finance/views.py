@@ -9,7 +9,6 @@ class CompteViewSet(viewsets.ModelViewSet):
     queryset = Compte.objects.all()
     serializer_class = CompteSerializer
 
-    
 
 class CategorieBudgetViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]

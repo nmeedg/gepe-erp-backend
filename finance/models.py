@@ -89,7 +89,7 @@ class Recette(TimeStampedModel):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     type_recette = models.ForeignKey(TypeRecette, on_delete=models.CASCADE)
     date = models.DateField()
-    donateur = models.ForeignKey(Personne, on_delete=models.CASCADE)
+    donateur = models.ForeignKey(Personne, on_delete=models.CASCADE, null=True,)
     montant = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
     description = models.TextField()
     statut = models.CharField(max_length=20, choices=STATUT_RECETTE, default='CONFIRME')
